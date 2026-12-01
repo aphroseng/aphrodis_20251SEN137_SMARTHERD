@@ -1,10 +1,9 @@
 /*
   Project     : SmartHerd
   Course      : INSY 8311 - Database Development with PL/SQL
-  Author      : Aphrodis Senga (20251SEN137)
+  Author      : Aphrodis Senga 20251SEN137
   PDB         : I_20251SEN137_APHRODIS_HERD_DB
   Schema      : APHRODIS_ADMIN
-  Script      : 10_validation.sql
 */
 
 -- 1. Confirm current PDB and Schema
