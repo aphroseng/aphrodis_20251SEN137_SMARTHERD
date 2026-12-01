@@ -1,68 +1,105 @@
-# SmartHerd Data Dictionary & Field Mapping
+# SmartHerd Data Dictionary (Phase IV)
 
-## 1. Entities, Keys & Relationships (Logical Overview)
-- **FARM** (1) ----< (M) **ANIMAL**: A farm houses many animals; each animal belongs to one farm.
-- **ANIMAL** (1) ----< (M) **HEALTH_RECORD**: An animal can have many health records; each health record belongs to one animal.
-- **VETERINARIAN** (1) ----< (M) **HEALTH_RECORD**: A veterinarian can conduct many health inspections; each health record is handled by one veterinarian.
-- **TREATMENT** (1) ----< (M) **HEALTH_RECORD**: A treatment can be applied in many health records; each health record references one treatment.
-
----
-
-## 2. Data Dictionary
-
-### Table: FARM
-| Column Name | Description | Required | Unique | Key / Relationship |
-| :--- | :--- | :--- | :--- | :--- |
-| `farm_id` | Unique identifier for each farm | Yes | Yes | Primary Key |
-| `farm_name` | Name of the farm or cooperative | Yes | No | Attribute |
-| `district` | Administrative district where the farm is located | Yes | No | Attribute |
-
-### Table: ANIMAL
-| Column Name | Description | Required | Unique | Key / Relationship |
-| :--- | :--- | :--- | :--- | :--- |
-| `animal_id` | Unique identifier for each animal | Yes | Yes | Primary Key |
-| `tag_number` | Ear tag or identification code on the animal | Yes | Yes | Business Identifier |
-| `breed` | Livestock breed (e.g., Friesian, Ankole, Jersey) | Yes | No | Attribute |
-| `weight` | Recorded body weight of the animal | No | No | Attribute |
-| `farm_id` | Reference to the farm owning the animal | Yes | No | Foreign Key -> `FARM.farm_id` |
-
-### Table: VETERINARIAN
-| Column Name | Description | Required | Unique | Key / Relationship |
-| :--- | :--- | :--- | :--- | :--- |
-| `vet_id` | Unique identifier for each veterinarian | Yes | Yes | Primary Key |
-| `vet_name` | Full name of the veterinarian | Yes | No | Attribute |
-| `phone_contact` | Telephone contact of the veterinarian | No | No | Attribute |
-
-### Table: TREATMENT
-| Column Name | Description | Required | Unique | Key / Relationship |
-| :--- | :--- | :--- | :--- | :--- |
-| `treatment_id` | Unique identifier for each treatment or medication | Yes | Yes | Primary Key |
-| `treatment_name` | Name of the drug or veterinary intervention | Yes | Yes | Attribute |
-| `drug_cost` | Cost associated with the treatment | No | No | Attribute |
-
-### Table: HEALTH_RECORD
-| Column Name | Description | Required | Unique | Key / Relationship |
-| :--- | :--- | :--- | :--- | :--- |
-| `record_id` | Unique identifier for each health inspection event | Yes | Yes | Primary Key |
-| `animal_id` | Reference to the inspected animal | Yes | No | Foreign Key -> `ANIMAL.animal_id` |
-| `vet_id` | Reference to the attending veterinarian | Yes | No | Foreign Key -> `VETERINARIAN.vet_id` |
-| `treatment_id` | Reference to the administered treatment | No | No | Foreign Key -> `TREATMENT.treatment_id` |
-| `inspection_date` | Date when the health check or treatment occurred | Yes | No | Attribute |
-| `diagnosis` | Observed health condition or inspection finding | Yes | No | Attribute |
+* **Student Name:** Aphrodis Senga
+* **Student ID:** 20251SEN137
+* **Course:** INSY 8311 - Database Development with PL/SQL
+* **Project:** SmartHerd
+* **Database / PDB:** `I_20251SEN137_APHRODIS_HERD_DB`
+* **Schema / Owner:** `APHRODIS_ADMIN`
+* **Primary Data Tablespace:** `SMARTHERD_DATA`
+* **Primary Index Tablespace:** `SMARTHERD_IDX`
 
 ---
 
-## 3. Raw Field Mapping & Phase IV Cleaning Checklist
-| Raw Field | Target Table & Column | Action / Conversion Needed in Phase IV |
-| :--- | :--- | :--- |
-| `record_id` | `HEALTH_RECORD.record_id` | Convert text/string to integer/numeric identifier; verify uniqueness and remove duplicate rows |
-| `date` | `HEALTH_RECORD.inspection_date` | Convert string format to standard date; handle missing dates (37 missing records) |
-| `farm_name` | `FARM.farm_name` | Standardize text casing and trim extra spaces |
-| `district` | `FARM.district` | Standardize spelling variations (e.g., unify "Nyarugenge" variants) and validate district names |
-| `animal_tag` | `ANIMAL.tag_number` | Standardize tag formatting and enforce uniqueness |
-| `breed` | `ANIMAL.breed` | Standardize breed labels and casing |
-| `weight` | `ANIMAL.weight` | Convert text values to numeric values; handle missing or out-of-range entries |
-| `issue` | `HEALTH_RECORD.diagnosis` | Standardize condition/diagnosis labels and check for blank entries |
-| `vet_name` | `VETERINARIAN.vet_name` | Standardize veterinarian names and remove duplicates |
-| `drug` | `TREATMENT.treatment_name` | Standardize drug/treatment names and map to `treatment_id` |
-| `drug_cost` / price | `TREATMENT.drug_cost` | Convert text prices to numeric values; handle missing or non-numeric characters |
+## 1. `FARMS`
+
+Stores core information about the farms registered in the SmartHerd system.
+
+| Column Name | Data Type | Nullable | Default | Constraint / Key | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `farm_id` | `NUMBER(10)` | `NOT NULL` | Generated / Sequence | `PK` | Unique identifier for each farm |
+| `farm_name` | `VARCHAR2(120)` | `NOT NULL` | — | `UQ` / `CK` | Name of the farm |
+| `location` | `VARCHAR2(150)` | `NOT NULL` | — | — | Physical location or district of the farm |
+| `owner_name` | `VARCHAR2(120)` | `NOT NULL` | — | — | Full name of the farm owner |
+| `created_at` | `TIMESTAMP` | `NOT NULL` | `SYSTIMESTAMP` | — | Timestamp when the farm record was created |
+
+---
+
+## 2. `LIVESTOCK`
+
+Stores individual animal records belonging to each registered farm.
+
+| Column Name | Data Type | Nullable | Default | Constraint / Key | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `livestock_id` | `NUMBER(10)` | `NOT NULL` | Generated / Sequence | `PK` | Unique identifier for each animal |
+| `farm_id` | `NUMBER(10)` | `NOT NULL` | — | `FK` -> `FARMS(farm_id)` (`NO ACTION`) | Foreign key referencing the farm where the animal is kept |
+| `tag_code` | `VARCHAR2(40)` | `NOT NULL` | — | `UQ` | Unique ear tag or identification code assigned to the animal |
+| `species` | `VARCHAR2(50)` | `NOT NULL` | — | — | Animal species (e.g., Cattle, Goat) |
+| `breed` | `VARCHAR2(60)` | `NULL` | — | — | Specific breed of the animal (e.g., Friesian, Jersey) |
+| `birth_date` | `DATE` | `NULL` | — | — | Date of birth of the animal |
+| `gender` | `VARCHAR2(10)` | `NOT NULL` | — | `CK` (`M`, `F`) | Biological sex of the animal (`M` for Male, `F` for Female) |
+| `health_status` | `VARCHAR2(30)` | `NOT NULL` | `'HEALTHY'` | `CK` | Current health condition of the animal (e.g., `HEALTHY`, `SICK`, `QUARANTINED`) |
+| `registered_at` | `TIMESTAMP` | `NOT NULL` | `SYSTIMESTAMP` | — | Timestamp when the animal was registered in the system |
+
+---
+
+## 3. `VET_RECORDS`
+
+Stores veterinary examination, diagnosis, and treatment logs for livestock.
+
+| Column Name | Data Type | Nullable | Default | Constraint / Key | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `record_id` | `NUMBER(10)` | `NOT NULL` | Generated / Sequence | `PK` | Unique identifier for each veterinary record |
+| `livestock_id` | `NUMBER(10)` | `NOT NULL` | — | `FK` -> `LIVESTOCK(livestock_id)` (`ON DELETE CASCADE`) | Foreign key referencing the examined or treated animal |
+| `visit_date` | `DATE` | `NOT NULL` | `SYSDATE` | — | Date of the veterinary visit or examination |
+| `diagnosis` | `VARCHAR2(250)` | `NOT NULL` | — | — | Medical findings or diagnosis made by the veterinarian |
+| `treatment` | `VARCHAR2(250)` | `NULL` | — | — | Prescribed treatment, medication, or procedure |
+| `vet_name` | `VARCHAR2(120)` | `NOT NULL` | — | — | Full name of the attending veterinarian |
+| `next_checkup` | `DATE` | `NULL` | — | `CK` (`>= visit_date`) | Scheduled follow-up examination date |
+
+---
+
+## 4. `VACCINATIONS`
+
+Tracks immunization schedules and vaccination history administered to livestock.
+
+| Column Name | Data Type | Nullable | Default | Constraint / Key | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `vaccination_id` | `NUMBER(10)` | `NOT NULL` | Generated / Sequence | `PK` | Unique identifier for each vaccination event |
+| `livestock_id` | `NUMBER(10)` | `NULL` | — | `FK` -> `LIVESTOCK(livestock_id)` (`ON DELETE SET NULL`) | Foreign key referencing the vaccinated animal (set to `NULL` if the animal record is deleted) |
+| `vaccine_name` | `VARCHAR2(120)` | `NOT NULL` | — | — | Name of the vaccine administered |
+| `dose_ml` | `NUMBER(8,2)` | `NOT NULL` | — | `CK` (`> 0`) | Dosage administered in milliliters (ml) |
+| `date_given` | `DATE` | `NOT NULL` | `SYSDATE` | — | Date when the vaccine was administered |
+| `next_due_date` | `DATE` | `NULL` | — | — | Scheduled date for the next booster or dose |
+| `administered_by` | `VARCHAR2(120)` | `NOT NULL` | — | — | Name of the veterinarian or technician who administered the vaccine |
+
+---
+
+## 5. `MILK_PRODUCTION`
+
+Records daily milk yield and quality metrics for dairy livestock.
+
+| Column Name | Data Type | Nullable | Default | Constraint / Key | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `production_id` | `NUMBER(10)` | `NOT NULL` | Generated / Sequence | `PK` | Unique identifier for each daily milk production record |
+| `livestock_id` | `NUMBER(10)` | `NOT NULL` | — | `FK` -> `LIVESTOCK(livestock_id)` (`NO ACTION`), `UQ` | Foreign key referencing the milked animal |
+| `milking_date` | `DATE` | `NOT NULL` | `SYSDATE` | `UQ` | Date of milking (combined with `livestock_id` to prevent duplicate daily entries) |
+| `morning_liters` | `NUMBER(8,2)` | `NOT NULL` | `0` | `CK` (`>= 0`) | Volume of milk collected during the morning session (in liters) |
+| `evening_liters` | `NUMBER(8,2)` | `NOT NULL` | `0` | `CK` (`>= 0`) | Volume of milk collected during the evening session (in liters) |
+| `quality_grade` | `VARCHAR2(10)` | `NOT NULL` | `'A'` | `CK` (`'A'`, `'B'`, `'C'`) | Quality classification grade of the collected milk |
+
+---
+
+## 6. `AUDIT_LOG`
+
+Maintains an audit trail of key data modifications and status changes across the database.
+
+| Column Name | Data Type | Nullable | Default | Constraint / Key | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `audit_id` | `NUMBER(10)` | `NOT NULL` | Generated / Sequence | `PK` | Unique identifier for each audit log entry |
+| `table_name` | `VARCHAR2(60)` | `NOT NULL` | — | — | Name of the database table where the change occurred |
+| `record_id` | `NUMBER(10)` | `NOT NULL` | — | — | Primary key value of the modified record |
+| `old_status` | `VARCHAR2(60)` | `NULL` | — | — | Previous status or value prior to modification |
+| `new_status` | `VARCHAR2(60)` | `NULL` | — | — | Updated status or value after modification |
+| `changed_by` | `VARCHAR2(100)` | `NOT NULL` | `USER` | — | Database user who performed the change |
+| `changed_at` | `TIMESTAMP` | `NOT NULL` | `SYSTIMESTAMP` | — | Timestamp when the modification was recorded |
