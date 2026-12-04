@@ -1,12 +1,9 @@
 /*
-  Project     : SmartHerd
-  Course      : INSY 8311 - Database Development with PL/SQL
+    Project     : SmartHerd
   Author      : Aphrodis Senga
   Student ID  : 20251SEN137
   Group       : Group I
   PDB         : I_20251SEN137_APHRODIS_HERD_DB
-  Schema      : APHRODIS_ADMIN
-  File        : plsql/procedures/01_prc_record_milk.sql
   Description : Validate and record daily milk production, returning total liters and status.
 */
 
