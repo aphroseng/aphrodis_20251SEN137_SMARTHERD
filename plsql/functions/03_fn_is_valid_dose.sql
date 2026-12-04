@@ -1,12 +1,9 @@
 /*
-  Project     : SmartHerd
-  Course      : INSY 8311 - Database Development with PL/SQL
+   Project     : SmartHerd
   Author      : Aphrodis Senga
   Student ID  : 20251SEN137
   Group       : Group I
   PDB         : I_20251SEN137_APHRODIS_HERD_DB
-  Schema      : APHRODIS_ADMIN
-  File        : plsql/functions/03_fn_is_valid_dose.sql
   Description : Validate whether a vaccine dose_ml is within safe veterinary bounds.
 */
 
