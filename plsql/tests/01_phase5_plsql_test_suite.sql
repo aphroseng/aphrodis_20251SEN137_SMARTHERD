@@ -1,12 +1,9 @@
 /*
-  Project     : SmartHerd
-  Course      : INSY 8311 - Database Development with PL/SQL
+   Project     : SmartHerd
   Author      : Aphrodis Senga
   Student ID  : 20251SEN137
   Group       : Group I
   PDB         : I_20251SEN137_APHRODIS_HERD_DB
-  Schema      : APHRODIS_ADMIN
-  File        : tests/01_phase5_plsql_test_suite.sql
   Description : Comprehensive test suite covering functions, procedures, package,
                 edge cases, custom exceptions (-20001..-20099), and SAVEPOINT/ROLLBACK.
 */
