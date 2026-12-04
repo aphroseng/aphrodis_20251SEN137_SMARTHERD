@@ -1,12 +1,9 @@
 /*
   Project     : SmartHerd
-  Course      : INSY 8311 - Database Development with PL/SQL
   Author      : Aphrodis Senga
   Student ID  : 20251SEN137
   Group       : Group I
   PDB         : I_20251SEN137_APHRODIS_HERD_DB
-  Schema      : APHRODIS_ADMIN
-  File        : plsql/packages/02_pkg_smart_herd_body.sql
   Description : Package body with private helper subprogram, bulk cursor processing, and exception handling.
 */
 
