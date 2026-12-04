@@ -1,12 +1,9 @@
 /*
   Project     : SmartHerd
-  Course      : INSY 8311 - Database Development with PL/SQL
   Author      : Aphrodis Senga
   Student ID  : 20251SEN137
   Group       : Group I
   PDB         : I_20251SEN137_APHRODIS_HERD_DB
-  Schema      : APHRODIS_ADMIN
-  File        : plsql/functions/02_fn_total_milk_yield.sql
   Description : Calculate total milk liters for a livestock record over a date window.
 */
 
