@@ -1,12 +1,9 @@
 /*
   Project     : SmartHerd
-  Course      : INSY 8311 - Database Development with PL/SQL
   Author      : Aphrodis Senga
   Student ID  : 20251SEN137
   Group       : Group I
   PDB         : I_20251SEN137_APHRODIS_HERD_DB
-  Schema      : APHRODIS_ADMIN
-  File        : plsql/procedures/04_prc_bulk_quarantine_audit.sql
   Description : Audit QUARANTINED or SICK livestock in bulk using explicit cursor, BULK COLLECT, and FORALL.
 */
 
