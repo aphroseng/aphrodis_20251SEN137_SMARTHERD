@@ -5,12 +5,12 @@
 - **Project Title:** SmartHerd: Modern Livestock Management & Veterinary Care System
 - **Name:** Aphrodis Senga
 - **Student ID:** 20251SEN137
-- **Group:** [Specify your Group, e.g., Group I / B / C / D]
+- **Group:** [Specify your Group, e.g., Group I 
 - **Course:** INSY 8311 & Database Development with PL/SQL
 - **Instructor:** Eric Maniraguha
 - **Institution:** Adventist University of Central Africa (AUCA)
-- **Pluggable Database (PDB):** `I_20251SEN137_APHRODIS_HERD_DB`
-- **GitHub Account:** `aphroseng`
+- **Pluggable Database (PDB):**`I_20251SEN137_APHRODIS_HERD_DB
+- **GitHub Account:** aphroseng
 
 ---
 
