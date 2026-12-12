@@ -1,10 +1,13 @@
-# SmartHerd: Modern Livestock Management & Veterinary Care System
+@'
+# 🐄 SmartHerd: Modern Livestock Management & Veterinary Care System
 
 ## Student Information
 - **Name:** Aphrodis Senga
 - **Student ID:** 20251SEN137
 - **Course:** INSY 8311 & Database Development with PL/SQL
 - **Institution:** Adventist University of Central Africa (AUCA)
+- **Pluggable Database (PDB):** `I_20251SEN137_APHRODIS_HERD_DB`
+- **GitHub Account:** `aphroseng`
 
 ---
 
@@ -18,12 +21,13 @@ Livestock farmers often struggle with manual record-keeping of animal health, fe
   2. Implement PL/SQL stored procedures and functions to automate data recording and health monitoring.
   3. Enforce strict business and security rules using database triggers.
 
-## 3. Planned Tables
+## 3. Planned Tables & Implemented Schema Objects
 - **Farms & Pens:** Stores information about farm locations and housing units.
-- **Livestock (Herd):** Tracks individual animals, breeds, ages, weights, and health status.
+- **Livestock (Herd):** Tracks individual animals, tag codes (`SH-COW-001`, `SH-GOAT-012`), breeds, ages, weights, and health status.
 - **Staff & Roles:** Manages farm workers and their assigned responsibilities.
 - **Veterinarians & Consultations:** Records details of visiting vets and treatment notes.
-- **Health & Vaccination Logs:** Tracks medical treatments, diseases, and vaccination schedules.
+- **Health, Milk & Vaccination Logs:** Tracks medical treatments, milk production yields, diseases, and vaccination schedules.
+- **Governance & Auditing Tables (`HOLIDAYS`, `PHASE6_AUDIT_LOG`):** Supports Phase VI business-rule enforcement and autonomous DML auditing (`ALLOWED` / `DENIED`).
 
 ---
 
@@ -39,17 +43,35 @@ Livestock farmers often struggle with manual record-keeping of animal health, fe
 
 ---
 
-## 5. Planned PL/SQL Features
-- **Stored Procedures (`RECORD_VET_VISIT`, `LOG_FEEDING`):** Automates the insertion of daily farm logs and veterinary interventions.
-- **Functions:** Calculates animal health scores and overall herd productivity metrics.
-- **Triggers:** Restricts unauthorized staff from updating medical records and prevents the issuance of expired medications or vaccines.
-- **Packages & Cursors:** Bundles related procedures for efficient batch processing of herd data.
+## 5. PL/SQL Features, Package (`PKG_SMART_HERD`) & Security Rules
+- **Stored Procedures (`RECORD_VET_VISIT`, `LOG_FEEDING`, `PRC_RECORD_MILK`, `PRC_RECORD_VACCINATION`, `PRC_BULK_QUARANTINE_AUDIT`):** Automates the insertion of daily farm logs, milk yields, vaccinations, quarantine audits, and veterinary interventions.
+- **Functions (`FN_TOTAL_MILK_YIELD`, `FN_FARM_HERD_COUNT`, `FN_GET_LIVESTOCK_ID`, `FN_IS_VALID_DOSE`, `FN_SAFE_FIND_LIVESTOCK`):** Calculates animal health scores, herd counts, and overall productivity metrics while protecting lookups against SQL injection (`' OR '1'='1`).
+- **Triggers & Autonomous Auditing:** Enforces business rules across weekdays, weekends, and public holidays (`HOLIDAYS`), recording every `ALLOWED` or `DENIED` DML attempt in `PHASE6_AUDIT_LOG`.
+- **Packages & Cursors:** Bundles related procedures and functions inside `PKG_SMART_HERD` for efficient batch processing and parameter discovery via `USER_ARGUMENTS`.
 
-## 6. Innovation
-- **Tool:** Analytics Dashboard (Power BI / Tableau) or interactive User Interface (Python Streamlit / Oracle APEX).
-- **Description:** Connects directly to the Oracle database to visualize live KPIs, herd health trends, milk/yield outputs, and veterinary alerts beyond standard SQL Developer interfaces.
+---
 
-## 7. References (APA)
-- Smith, J., & Kagabo, P. (2024). Modern Livestock Tracking and Health Management Systems in East Africa. *Journal of Agricultural Technology*, 14(2), 45-60.
-- National Institute of Statistics of Rwanda [NISR]. (2025). *Annual Agricultural Survey: Livestock Sub-sector Report*. Kigali, Rwanda.
-- Oracle Corporation. (2026). *Oracle Database PL/SQL Language Reference*. Retrieved from Oracle Docs.
+## 6. System Architecture (Phase VII)
+
+```text
++-------------------------------------------------------------------+
+|                 STREAMLIT WEB PORTAL (innovation/app.py)          |
+|  - Role-Locked Access: Veterinarian | Farm Clerk | System Admin   |
+|  - Dynamic PL/SQL Package Discovery & Parameter Binding           |
+|  - Live DML Policy Simulator, Team Chat & CSV Audit Export        |
++---------------------------------+---------------------------------+
+                                  |
+                        python-oracledb (Thin/Thick)
+                                  |
+                                  v
++-------------------------------------------------------------------+
+|         ORACLE MULTITENANT PDB: I_20251SEN137_APHRODIS_HERD_DB    |
+|  +-----------------------------+-------------------------------+  |
+|  | Core Relational Schema      | Security & Auditing Layer     |  |
+|  | - FARMS & USERS             | - HOLIDAYS                    |  |
+|  | - LIVESTOCK                 | - PHASE6_AUDIT_LOG            |  |
+|  | - MILK_PRODUCTION           | - DML Restriction Triggers    |  |
+|  | - VACCINATIONS              | - PKG_SMART_HERD (PL/SQL)     |  |
+|  | - VET_ALERTS                | - FN_SAFE_FIND_LIVESTOCK      |  |
+|  +-----------------------------+-------------------------------+  |
++-------------------------------------------------------------------+
