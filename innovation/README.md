@@ -46,4 +46,4 @@ Never commit real passwords or secrets to GitHub. Use environment variables or p
 
 * innovation/screenshots/01_login_screen.png — Portal Sign In / Sign Up view.
 * innovation/screenshots/02_connected_pdb_table_browser.png — Connected Oracle PDB status and live table browser (such as LIVESTOCK or FARMS).
-* innovation/screenshots/03_plsql_execution_and_audit.png — Live PKG_SMART_HERD execution output and audit log records[cite: 6, 9, 10].
+* innovation/screenshots/03_plsql_execution_and_audit.png — Live PKG_SMART_HERD execution output and audit log records.
