@@ -87,6 +87,7 @@ See the [Innovation Folder](innovation/) (`innovation/`):
 ## 6. Data Pipeline, Challenges & Future Work
 
 ### Data Pipeline (`docs/pipeline/data_pipeline.png`)
+[https://github.com/aphroseng/aphrodis_20251SEN137_SMARTHERD/blob/main/docs/pipeline/pipeline_data.png]
 The pipeline diagram saved at `docs/pipeline/data_pipeline.png` (and featured on Slide 9) covers all eight stages from raw data to final decisions:
 1. **Data Source (Phases 0, II):** Raw source link, licence, size, and file in `data/raw/`.
 2. **Quality Check & Design (Phase II):** Data quality findings in `data/dataset_card.md`, UNF to 3NF normalization, ERD, and data dictionary.
