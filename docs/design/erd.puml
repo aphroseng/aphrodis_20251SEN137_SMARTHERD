@@ -1,0 +1,92 @@
+﻿# Normalization (UNF -> 1NF -> 2NF -> 3NF)
+
+- **UNF:** Wide flat records containing animal, farm, daily yield/environment, and 8 vaccine indicator columns.
+- **1NF:** Atomic attributes and unpivoted vaccine indicator entries per animal/date/vaccine.
+- **2NF:** Separated animal attributes (CATTLE), farm attributes (FARM), daily records (DAILY_RECORD), environment/feed logs (ENVIRONMENT_FEED_LOG), and vaccination entries (CATTLE_VACCINATION).
+- **3NF:** Normalized into 6 linked entities (FARM, CATTLE, DAILY_RECORD, ENVIRONMENT_FEED_LOG, VACCINE, CATTLE_VACCINATION) removing transitive dependencies.
+
+## Raw-to-3NF Mapping Summary
+- Farm_ID, Region, Country, Climate_Zone, Management_System -> FARM
+- Cattle_ID, Breed, Age_Months, Weight_kg, Parity, Body_Condition_Score -> CATTLE
+- Date, Lactation_Stage, Days_in_Milk, Milking_Interval_hrs, Previous_Week_Avg_Yield, Milk_Yield_L -> DAILY_RECORD
+- Feed_Type, Feed_Quantity_kg, Feeding_Frequency, Water_Intake_L, Walking_Distance_km, Grazing_Duration_hrs, Rumination_Time_hrs, Resting_Hours, Ambient_Temperature_C, Humidity_percent, Season, Housing_Score -> ENVIRONMENT_FEED_LOG
+- FMD_Vaccine .. Rabies_Vaccine -> VACCINE & CATTLE_VACCINATION
+"@ | Out-File -FilePath "docs\design\normalization.md" -Encoding utf8
+
+@"
+@startuml
+skinparam linetype ortho
+hide circle
+
+entity "FARM" as farm {
+  * farm_id <<PK>>
+  --
+  * region
+  * country
+  * climate_zone
+  * management_system
+}
+
+entity "CATTLE" as cattle {
+  * cattle_id <<PK>>
+  --
+  * farm_id <<FK>>
+  * breed
+  * age_months
+  * weight_kg
+  * parity
+    body_condition_score
+}
+
+entity "DAILY_RECORD" as rec {
+  * record_id <<PK>>
+  --
+  * cattle_id <<FK>>
+  * record_date
+    lactation_stage
+    days_in_milk
+    milking_interval_hrs
+    previous_week_avg_yield
+  * milk_yield_l
+}
+
+entity "ENVIRONMENT_FEED_LOG" as env {
+  * env_log_id <<PK>>
+  --
+  * record_id <<FK>>
+    feed_type
+    feed_quantity_kg
+    feeding_frequency
+    water_intake_l
+    walking_distance_km
+    grazing_duration_hrs
+    rumination_time_hrs
+    resting_hours
+    ambient_temperature_c
+    humidity_percent
+    season
+    housing_score
+}
+
+entity "VACCINE" as vax {
+  * vaccine_id <<PK>>
+  --
+  * vaccine_code <<UNIQUE>>
+  * vaccine_name <<UNIQUE>>
+}
+
+entity "CATTLE_VACCINATION" as cvax {
+  * vaccination_id <<PK>>
+  --
+  * cattle_id <<FK>>
+  * vaccine_id <<FK>>
+  * record_date
+  * administered_flag
+}
+
+farm ||--o{ cattle
+cattle ||--o{ rec
+rec ||--o| env
+cattle ||--o{ cvax
+vax ||--o{ cvax
+@enduml
