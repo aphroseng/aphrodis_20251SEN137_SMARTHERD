@@ -1,4 +1,4 @@
-@"
+
 # Logical Normalization & Raw-to-3NF Mapping (UNF -> 1NF -> 2NF -> 3NF)
 
 ## 1. Step-by-Step Normalization
@@ -61,4 +61,3 @@ Tables are in 2NF and all non-key attributes depend **only** on the primary key,
 | ``Season`` | ``ENVIRONMENT_FEED_LOG`` | ``season`` | Standardize season label |
 | ``Housing_Score`` | ``ENVIRONMENT_FEED_LOG`` | ``housing_score`` | Convert text to decimal/numeric score |
 | ``FMD_Vaccine`` .. ``Rabies_Vaccine`` (and any remaining vaccine columns) | ``VACCINE`` & ``CATTLE_VACCINATION`` | ``vaccine_code``, ``vaccine_name``, ``administered_flag`` | Unpivot wide vaccine indicator columns into ``VACCINE`` catalog rows and ``administered_flag`` (0/1) rows in ``CATTLE_VACCINATION`` |
-"@ | Out-File -FilePath "docs\design\normalization.md" -Encoding utf8
